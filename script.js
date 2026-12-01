@@ -11,9 +11,9 @@ function applyTheme(theme) {
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.setAttribute(
     "aria-label",
-    `Switch to ${isDark ? "light" : "dark"} mode`
+    `เปลี่ยนเป็นโหมด${isDark ? "สว่าง" : "มืด"}`
   );
-  themeLabel.textContent = `${isDark ? "Light" : "Dark"} mode`;
+  themeLabel.textContent = `โหมด${isDark ? "สว่าง" : "มืด"}`;
 }
 
 applyTheme(currentTheme);
