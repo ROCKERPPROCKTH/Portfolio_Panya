@@ -56,6 +56,7 @@ updateActiveNavLink();
 
 const projectChips = document.querySelectorAll(".project__chip");
 const projectCards = document.querySelectorAll(".project__card");
+const projectGrid = document.querySelector(".projects__grid");
 
 projectChips.forEach((chip) => {
   chip.addEventListener("click", () => {
@@ -65,10 +66,16 @@ projectChips.forEach((chip) => {
       button.classList.toggle("is-active", button === chip);
     });
 
+    let visibleCards = 0;
+
     projectCards.forEach((card) => {
       const tags = card.dataset.tags.split(" ");
       const shouldShow = selectedFilter === "all" || tags.includes(selectedFilter);
       card.style.display = shouldShow ? "block" : "none";
+
+      if (shouldShow) visibleCards += 1;
     });
+
+    projectGrid.classList.toggle("is-single", visibleCards === 1);
   });
 });
